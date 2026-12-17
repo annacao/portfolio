@@ -53,7 +53,7 @@
   section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
   /* Liquid metal drips that hang from each horizontal rule. */
   section, .project { position: relative; }
-  section::after, .project::before { content: ""; position: absolute; top: -2px; right: 5%; width: 170px; height: 52px; background: url("drip.webp") no-repeat 0 0 / 100% 100%; mix-blend-mode: screen; pointer-events: none; }
+  section::after, .project::before { content: ""; position: absolute; top: -2px; right: 0; width: 170px; height: 52px; background: url("drip.webp") no-repeat 0 0 / 100% 100%; mix-blend-mode: screen; pointer-events: none; }
   @media (max-width: 760px) { section::after, .project::before { width: 120px; height: 37px; } }
   .project:first-of-type::before, section.first::after { display: none; }
   section.first { border-top: 0; padding-top: clamp(1.5rem, 4vw, 3rem); }
