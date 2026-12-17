@@ -75,6 +75,8 @@
   .ph::before, .ph::after { content: ""; position: absolute; background: var(--line); }
   .ph::before { left: 50%; top: 0; bottom: 0; width: 1px; }
   .ph::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph.filled::before, .ph.filled::after { display: none; }
   .ph span { position: relative; z-index: 1; background: var(--surface); padding: 0.15rem 0.5rem 0.15rem 0; }
 
   .head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
@@ -128,7 +130,7 @@
         <li><div class="ph"><span class="mono">Photo / hiking</span></div><strong>Camping</strong><p>Time outdoors, and a good excuse to think hard about what is worth carrying.</p></li>
         <li><div class="ph"><span class="mono">Photo / modeling</span></div><strong>3D modeling and printing</strong><p>Where most of my ideas first take shape, one revision at a time.</p></li>
         <li><div class="ph"><span class="mono">Photo / sewing</span></div><strong>Sewing and repairing</strong><p>I am on the shorter side, so I alter most of my own clothes. It is fit and pattern problem-solving at a very small scale.</p></li>
-        <li><div class="ph"><span class="mono">Photo / automotive</span></div><strong>Automotive work</strong><p>Mechanical problem-solving where every part has a job, and where good design is easy to feel.</p></li>
+        <li><div class="ph filled"><img src="automotive.webp" width="1200" height="1200" alt="A silver SUV parked on gravel beside a lake, with tall evergreens and forested mountains behind"></div><strong>Automotive work</strong><p>Mechanical problem-solving where every part has a job, and where good design is easy to feel.</p></li>
       </ul>
     </div>
   </section>
