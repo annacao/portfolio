@@ -122,9 +122,9 @@
   .process dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 0.2rem; }
   .process dd { margin: 0; color: var(--muted); }
   @media (max-width: 760px) { .process { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; } .process dd { margin-bottom: 0.75rem; } }
-  /* Same two columns as the project header, so each square lines up under the text above it. */
-  .figs { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1rem, 6vw, 68px) 3rem; padding: calc(68px - 1.25rem) 0 calc(68px - 2.5rem); }
-  .figs .ph { width: 100%; max-width: 400px; }
+  /* Three equal squares per project, spanning the same width as the text above. */
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); padding: calc(68px - 1.25rem) 0 calc(68px - 2.5rem); }
+  .figs .ph { width: 100%; max-width: none; }
   .ph {
     position: relative;
     aspect-ratio: 1 / 1;
@@ -225,8 +225,7 @@
       <div class="figs">
         <div class="ph filled"><img src="shelf-render.webp" width="493" height="373" alt="Render of the Leave No Trace Shelf, a rounded rectangular frame mounted on a wall"><span class="mono">Fig. 1.1 / Hero render</span></div>
         <div class="ph filled"><img src="shelf-cad-cut.webp" width="742" height="556" alt="Fusion 360 model of a rounded rectangular shelf frame in perspective"><span class="mono">Fig. 1.2 / CAD model</span></div>
-        <div class="ph"><span class="mono">Fig. 1.3 / Sketches</span></div>
-        <div class="ph"><span class="mono">Fig. 1.4 / Prototype</span></div>
+        <div class="ph"><span class="mono">Fig. 1.3 / Prototype</span></div>
       </div>
     </article>
 
@@ -255,7 +254,6 @@
         <div class="ph"><span class="mono">Fig. 2.1 / Hero render</span></div>
         <div class="ph"><span class="mono">Fig. 2.2 / User testing</span></div>
         <div class="ph"><span class="mono">Fig. 2.3 / Detail</span></div>
-        <div class="ph"><span class="mono">Fig. 2.4 / Sketches</span></div>
       </div>
     </article>
 
@@ -284,7 +282,6 @@
         <div class="ph"><span class="mono">Fig. 3.1 / Hero render</span></div>
         <div class="ph"><span class="mono">Fig. 3.2 / Exploded view</span></div>
         <div class="ph"><span class="mono">Fig. 3.3 / In use</span></div>
-        <div class="ph"><span class="mono">Fig. 3.4 / Sketches</span></div>
       </div>
     </article>
   </section>
