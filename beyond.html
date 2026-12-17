@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond the work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: same black, quiet page as the portfolio. A top bar with a way back, then an intro beside a portrait, interests, and a grid of other projects. */
+  :root {
+    --bg: #050607;
+    --surface: #0d0f12;
+    --line: #1d2128;
+    --fg: #e8eaed;
+    --muted: #8b929c;
+    --chrome-hi: #f4f7fb;
+    --chrome-mid: #9aa4b2;
+    --chrome-lo: #3a4250;
+    --accent: #b9d4ff;
+    --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    color-scheme: dark;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    padding-block: 0 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 1180px; margin-inline: auto; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  img { max-width: 100%; }
+  .mono { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: center; padding-block: 1.5rem; }
+  .brand { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: lowercase; color: var(--muted); text-decoration: none; }
+  .brand:hover, .bar a.back:hover { color: var(--chrome-hi); }
+  .bar a.back { text-decoration: none; }
+
+  section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+  section.first { border-top: 0; padding-top: clamp(1.5rem, 4vw, 3rem); }
+  h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin-block: 0.5rem 1.25rem; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
+
+  .intro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
+  .intro p { margin: 0 0 1rem; color: var(--muted); max-width: 36rem; }
+
+  .ph {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 100%;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 40%),
+      linear-gradient(var(--surface), var(--surface));
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: flex-end;
+    padding: 0.9rem 1rem;
+    overflow: hidden;
+  }
+  .ph::before, .ph::after { content: ""; position: absolute; background: var(--line); }
+  .ph::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .ph::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .ph span { position: relative; z-index: 1; background: var(--surface); padding: 0.15rem 0.5rem 0.15rem 0; }
+
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.5rem clamp(2rem, 6vw, 4rem); }
+  .head .mono { display: block; margin-bottom: 0.5rem; }
+  .likes { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.25rem; }
+  .likes li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+  .likes li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .likes strong { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; }
+  .likes span { color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3rem); margin-top: 2.5rem; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+
+  @media (max-width: 760px) {
+    .intro, .head { grid-template-columns: minmax(0, 1fr); }
+    .likes li { grid-template-columns: minmax(0, 1fr); }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="index.html">ac-studios</a>
+    <a class="back mono" href="index.html#about">&larr; Back to portfolio</a>
+  </header>
+
+  <section class="first" aria-labelledby="beyond-h">
+    <div class="intro">
+      <div>
+        <span class="mono">Beyond the work</span>
+        <h1 id="beyond-h">[A line that sounds like you]</h1>
+        <p>[Two or three sentences about who you are outside of design: where you are from, what you care about, what you do when you are not at a screen.]</p>
+        <p>[Optional: what you are looking for next, or what a good day of work looks like for you.]</p>
+      </div>
+      <div class="ph"><span class="mono">Portrait or favourite photo, 1:1</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="outside-h">
+    <div class="head">
+      <div>
+        <span class="mono">Outside design</span>
+        <h2 id="outside-h">What I do when I am not designing.</h2>
+      </div>
+      <ul class="likes">
+        <li><strong>Backpacking and camping</strong><span>[A line on where you go, or what it teaches you about gear and design.]</span></li>
+        <li><strong>CAD and 3D modeling</strong><span>[A line on what you like to model for fun.]</span></li>
+        <li><strong>Front-end web</strong><span>[A line on what you are experimenting with, such as this site.]</span></li>
+        <li><strong>UX/UI design</strong><span>[A line on what draws you to it.]</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="other-h">
+    <span class="mono">Other projects</span>
+    <h2 id="other-h">Things I made that do not fit anywhere else.</h2>
+    <div class="grid">
+      <div class="ph"><span class="mono">Project A / [title]</span></div>
+      <div class="ph"><span class="mono">Project B / [title]</span></div>
+      <div class="ph"><span class="mono">Project C / [title]</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono brand">ac-studios</span>
+    <span class="mono">Vancouver, BC</span>
+  </footer>
+</div>
+</body>
+</html>
