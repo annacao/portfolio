@@ -76,11 +76,11 @@
   /* Lockup */
   .lockup { display: flex; flex-direction: column; align-items: center; text-align: center; padding-block: 1rem clamp(3rem, 7vw, 5.5rem); }
   .lockup h1 {
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(1.3rem, 3.4vw, 2.2rem);
+    font-size: clamp(1.8rem, 4.6vw, 3rem);
     line-height: 1.1;
-    letter-spacing: 0.06em;
+    letter-spacing: -0.01em;
     text-transform: none;
     margin: 1rem 0 1.4rem;
     background: linear-gradient(100deg, var(--chrome-lo) 0%, var(--chrome-hi) 22%, var(--chrome-mid) 38%, var(--chrome-hi) 55%, var(--chrome-lo) 75%, var(--chrome-hi) 100%);
@@ -91,7 +91,7 @@
     -webkit-text-fill-color: transparent;
     animation: sheen 9s ease-in-out infinite alternate;
   }
-  .lockup h1 .cap { font-size: 0.88em; }
+  .lockup h1 .cap { font-size: 1em; }
   @keyframes sheen { to { background-position: 100% 0; } }
   .lede { max-width: none; white-space: nowrap; color: var(--muted); font-size: clamp(0.6rem, 2.8vw, 1.1rem); margin: 0 0 2rem; }
   .cta { display: inline-flex; gap: 0.6rem; align-items: center; padding: 0.8rem 1.3rem; border: 1px solid var(--chrome-mid); border-radius: 999px; text-decoration: none; font-weight: 500; transition: background 0.2s, color 0.2s; }
