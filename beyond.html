@@ -79,11 +79,10 @@
 
   .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.5rem clamp(2rem, 6vw, 4rem); }
   .head .mono { display: block; margin-bottom: 0.5rem; }
-  .likes { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.25rem; }
-  .likes li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
-  .likes li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .likes { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(1rem, 3vw, 2.5rem); }
+  .likes li { display: grid; gap: 0.6rem; align-content: start; }
+  .likes p { margin: 0; color: var(--muted); }
   .likes strong { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; }
-  .likes span { color: var(--muted); }
 
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3rem); margin-top: 2.5rem; }
 
@@ -91,7 +90,7 @@
 
   @media (max-width: 760px) {
     .intro, .head { grid-template-columns: minmax(0, 1fr); }
-    .likes li { grid-template-columns: minmax(0, 1fr); }
+    .likes { grid-template-columns: minmax(0, 1fr); }
     .grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -125,10 +124,10 @@
         <h2 id="outside-h">What I do when I am not designing.</h2>
       </div>
       <ul class="likes">
-        <li><strong>Backpacking and camping</strong><span>Time outdoors, and a good excuse to think hard about what is worth carrying.</span></li>
-        <li><strong>CAD and 3D modeling</strong><span>Where most of my ideas first take shape, one revision at a time.</span></li>
-        <li><strong>Sewing</strong><span>I am on the shorter side, so I alter most of my own clothes. It is fit and pattern problem-solving at a very small scale.</span></li>
-        <li><strong>Dogs</strong><span>I have a dog of my own, and I am always happy to spend time with other people's too.</span></li>
+        <li><div class="ph"><span class="mono">Photo / hiking</span></div><strong>Backpacking and camping</strong><p>Time outdoors, and a good excuse to think hard about what is worth carrying.</p></li>
+        <li><div class="ph"><span class="mono">Photo / modeling</span></div><strong>CAD and 3D modeling</strong><p>Where most of my ideas first take shape, one revision at a time.</p></li>
+        <li><div class="ph"><span class="mono">Photo / sewing</span></div><strong>Sewing</strong><p>I am on the shorter side, so I alter most of my own clothes. It is fit and pattern problem-solving at a very small scale.</p></li>
+        <li><div class="ph"><span class="mono">Photo / dog</span></div><strong>Dogs</strong><p>I have a dog of my own, and I am always happy to spend time with other people's too.</p></li>
       </ul>
     </div>
   </section>
