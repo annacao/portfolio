@@ -82,6 +82,13 @@
   .ph::after { top: 50%; left: 0; right: 0; height: 1px; }
   .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .ph.filled::before, .ph.filled::after { display: none; }
+  .ph.filled img { cursor: zoom-in; }
+  /* Click a photo to see it larger. */
+  .lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.5rem; background: rgba(5, 6, 7, 0.9); cursor: zoom-out; }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { display: block; width: auto; height: auto; max-width: min(92vw, 760px); max-height: 80vh; border: 1px solid var(--line); background: var(--surface); }
+  .lb-close { position: absolute; top: max(1rem, env(safe-area-inset-top, 0px)); right: max(1rem, env(safe-area-inset-right, 0px)); background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 0.4rem 0.75rem; cursor: pointer; }
+  .lb-close:hover { color: var(--fg); }
   .ph span { position: relative; z-index: 1; background: var(--surface); padding: 0.15rem 0.5rem 0.15rem 0; }
 
   .head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
@@ -155,5 +162,24 @@
     <span class="mono">Vancouver, BC</span>
   </footer>
 </div>
+  <script>
+    (function () {
+      var box = document.createElement('div');
+      box.className = 'lightbox'; box.hidden = true;
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Enlarged photo');
+      box.innerHTML = '<button type="button" class="lb-close mono">Close &times;</button><img alt="">';
+      document.body.appendChild(box);
+      var big = box.querySelector('img'), closeBtn = box.querySelector('button'), last = null;
+      function show(img) { last = img; big.src = img.currentSrc || img.src; big.alt = img.alt; box.hidden = false; closeBtn.focus(); }
+      function hide() { box.hidden = true; big.removeAttribute('src'); if (last) last.focus(); }
+      document.querySelectorAll('.ph.filled img').forEach(function (img) {
+        img.tabIndex = 0;
+        img.addEventListener('click', function () { show(img); });
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(img); } });
+      });
+      box.addEventListener('click', hide);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) hide(); });
+    })();
+  </script>
 </body>
 </html>
