@@ -51,6 +51,13 @@
   /* Logo stage: the logo's black ground melts into the page through a screen blend, with a faint cool glow behind it. */
   .stage { position: relative; isolation: isolate; display: grid; place-items: center; background: var(--bg); overflow: hidden; padding-block: clamp(1rem, 4vw, 3rem) 0; }
   .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(140,165,210,0.10), rgba(140,165,210,0) 70%); }
+  /* Faint chrome reflections drifting behind the logo. */
+  .fx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .blob { position: absolute; display: block; filter: blur(16px); opacity: 0.26; background: radial-gradient(closest-side at 34% 30%, rgba(244,247,251,0.85), rgba(154,164,178,0.45) 42%, rgba(58,66,80,0.15) 72%, rgba(58,66,80,0) 100%); animation: drift 48s ease-in-out infinite alternate; will-change: transform; }
+  .b1 { width: clamp(160px, 30vw, 380px); aspect-ratio: 1.15; left: 4%; top: 6%; border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+  .b2 { width: clamp(120px, 22vw, 280px); aspect-ratio: 1; right: 6%; top: 34%; border-radius: 44% 56% 42% 58% / 56% 44% 52% 48%; opacity: 0.2; animation-duration: 62s; animation-delay: -18s; }
+  .b3 { width: clamp(90px, 16vw, 210px); aspect-ratio: 1.2; left: 46%; bottom: 4%; border-radius: 52% 48% 60% 40% / 42% 58% 46% 54%; opacity: 0.18; animation-duration: 55s; animation-delay: -30s; }
+  @keyframes drift { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 50% { transform: translate(24px, -18px) rotate(14deg) scale(1.08); } 100% { transform: translate(-18px, 16px) rotate(-10deg) scale(0.96); } }
   .logo-box { position: relative; left: 12px; width: min(100%, 900px); --hx: 50%; --hy: 50%; --sx: 50%; --rx: 0deg; --ry: 0deg; }
   .logo, .sheen { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); animation: bob 6s ease-in-out infinite alternate; }
   .logo { display: block; width: 100%; height: auto; mix-blend-mode: screen; }
@@ -180,7 +187,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .lockup h1, .logo, .sheen { animation: none; }
+    .lockup h1, .logo, .sheen, .blob { animation: none; }
   }
 </style>
 
@@ -197,6 +204,7 @@
   </header>
 
   <div id="top" class="stage">
+    <div class="fx" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
     <div class="logo-box">
       <img class="logo" src="ac-logo.webp" width="1135" height="430" alt="ac, in polished chrome lettering">
       <div class="sheen" aria-hidden="true"></div>
