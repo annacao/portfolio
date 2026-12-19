@@ -207,7 +207,27 @@
     </nav>
   </header>
 
-  <div id="top" class="stage">
+  <script>
+// Always open at the top of the page. Phones restore an old scroll position or jump to a #section, so undo that until the visitor scrolls.
+(function () {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+    window.addEventListener(t, function () { moved = true; }, { passive: true, once: true });
+  });
+  function top() {
+    if (moved) return;
+    try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+  top();
+  window.addEventListener('DOMContentLoaded', top);
+  window.addEventListener('load', top);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { moved = false; } top(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(top);
+})();
+</script>
+<div id="top" class="stage">
     <div class="fx" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i><i class="blob b5"></i><i class="blob b6"></i></div>
     <div class="logo-box">
       <img class="logo" src="ac-logo.webp" width="1135" height="430" alt="ac, in polished chrome lettering">
