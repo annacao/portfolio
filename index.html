@@ -171,6 +171,8 @@
   .ph span { position: relative; z-index: 1; background: var(--surface); padding: 0.15rem 0.5rem 0.15rem 0; }
   /* On light photos the caption is dark text with no box behind it. */
   .ph.cap-dark span { background: none; padding: 0; color: #0b0c0e; font-weight: 500; }
+  /* On dark photos it is light text with no box. */
+  .ph.cap-light span { background: none; padding: 0; color: #e8ebef; font-weight: 500; }
 
   /* About + contact */
   .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem 4rem; }
@@ -272,7 +274,7 @@
       </dl>
       <div class="figs">
         <div class="ph filled cap-dark"><img src="shelf-render.webp" width="493" height="373" alt="Render of the Leave No Trace Shelf, a rounded rectangular frame mounted on a wall"><span class="mono">Fig. 1.1 / Finished Product</span></div>
-        <div class="ph filled cap-dark"><img src="shelf-magnet-fill.webp" width="640" height="640" alt="Black printed shelf mount with its slot for a neodymium magnet, shown beside a loose magnet bar and a second mount piece on a white marble surface"><span class="mono">Fig. 1.2 / Prototype / Magnetic attachment system</span></div>
+        <div class="ph filled cap-light"><img src="shelf-lit-prototype.webp" style="object-position: 50% 30%" width="1086" height="1448" alt="Lit prototype of the Leave No Trace Shelf on a dark blue wall, with a light strip along the top and two small figures, one sitting inside and one hanging from the front edge"><span class="mono">Fig. 1.2 / Prototype</span></div>
         <div class="ph filled"><img src="shelf-cad-cut.webp" width="742" height="556" alt="Fusion 360 model of a rounded rectangular shelf frame in perspective"><span class="mono">Fig. 1.3 / CAD model</span></div>
       </div>
     </article>
