@@ -145,7 +145,16 @@
   /* Expandable photo gallery under a project's three main figures. */
   .figs.has-gallery { padding-bottom: 0; }
   .gallery-toggle { justify-self: start; padding: 0.7rem 1rem; }
-  .gallery { padding: 0.25rem 0 0; }
+  .figs.gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.5rem); padding: 0.25rem 0 0; }
+  .gallery .ph { padding: 0.7rem 0.8rem; }
+  .gallery .mono { font-size: 0.66rem; letter-spacing: 0.06em; line-height: 1.45; }
+  /* On phones: two across, with captions under the photos. */
+  @media (max-width: 760px) {
+    .figs.gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+    .gallery .ph { display: block; aspect-ratio: auto; padding: 0; border: 0; background: none; }
+    .gallery .ph img { position: static; height: auto; aspect-ratio: 1 / 1; border: 1px solid var(--line); background: var(--surface); }
+    .gallery .ph .mono { display: block; margin-top: 0.45rem; padding: 0; background: none; color: var(--muted); font-weight: 400; }
+  }
   .gallery[hidden] { display: none; }
   .ph {
     position: relative;
